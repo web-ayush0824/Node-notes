@@ -1,0 +1,105 @@
+1. Nodejs:- 
+which helps to run js outisde of browser. we write our server files here. 
+
+Npm is node package manager which helps us to get the packages.
+
+Package:- whole bunch of code which we are importing. Ex. packge.json
+Module:- which can be imported and exported
+Node modules:- which will hold all our packages
+Package.json:- which will hold information related to our files.
+
+
+
+Steps to create node js project:-
+1. Create a file named file_name.js
+2. open terminal type npm init -y. It will create package.json file
+3. node file_name - to run that file 
+
+
+Nodemon is a apckage which we will install to not rerun our server after making chnages
+1. npm install nodemon:- to install nodemon
+2. nodemon file_name :- to start the file
+
+
+
+We can make modules with help of ecma script and common script. 
+To create a server in nodejs through commonjs module we write follwing code. These modules are imported through blocked code:-
+const http = require("node:http");
+const hostname="127.0.0.1"
+const port=3000;
+
+const server = http.createServer((req,res)=>{
+    res.statusCode=200;
+    res.setHeader("Content-Type","text/plain");
+    res.end("Hello World");
+})
+
+server.listen(port,hostname,()=>{
+    console.log(`server running on http://${hostname}:${port}/`)
+})
+
+nodemon server.js - to run above file and it will start running on our 3000 port of localhost
+
+Nvm:- Node Version manager. It is used to work with different version of node.
+
+To create server thorugh ecma script. These modules are imported by running code in background:- 
+1. Write "type":"module", - in our package.json file after main.
+
+import http from "http"
+const hostname="127.0.0.1"
+const port=3000;
+
+const server = http.createServer((req,res)=>{
+    res.statusCode=200;
+    res.setHeader("Content-Type","text/plain");
+    res.end("Hello World");
+})
+
+server.listen(port,hostname,()=>{
+    console.log(`server running on http://${hostname}:${port}/`)
+})
+
+
+Ecma Script:- 
+Named export :- export const a=5; import {a} from "file_name"
+Default export:- let obj ={a:"Ayush",b:10} export default obj; import a from "file_name"
+
+Common js:- 
+modules.exports={a:1,b:2}; const a = require("file_name")
+
+To import these things in html file use type="module" in your script tag in html file. 
+__filename(to get filename), dirname(to get directory name), require, module,  export  - these all names comes from a function which is already been created in commonjs
+
+Fs Modules:- 
+To read, write and append in files
+1. To read the file:- 
+fs.readFile("file_name",(error,data)=>{
+        console.log(data.toString());
+    })
+
+2. To write in file:- without blocking code
+writeFile("file_name_for_creating", "data",(error,data)=>{
+console.log(data);
+});
+with blocking of code:-
+writeFileSync("file_name_for_creating", "data");
+
+3. To add something in file:-
+appendFile("file_name","data",(error,data)=>{
+    console.log(data);
+})
+
+Path Module:-
+1. Give path and store it in a variable
+2. path.extname(file_name):- to get extension of file
+3. path.dirname(file_name):- to get directory of filename
+4. path.basename(file_name):- to get filename with extension
+
+In fs write module there is a problem of callby hell so we use promises:-
+import fs from "fs/promises"
+let a = await fs.readFile("ayush1.txt")
+let b = await fs.writeFile("ayush1.txt","\nThis is a good file") 
+let c = await fs.appendFile("ayush1.txt","\nThis is a good file and we will do somethign great")
+console.log(a.toString(),b)
+
+In nodejs http module if you want to redirect from one file to another or you want to add css to your html file then you need to write a lot of code for solving this problem we use a frame work named as express.

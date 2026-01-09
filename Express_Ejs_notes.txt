@@ -1,0 +1,76 @@
+Express Js:- 
+Since http module in nodejs has got limited things. so we use express js module to gte things done. 
+Like we can add middleware, security type, routing(read,write,update,delete) in our file without writing it from scratch.
+
+For running expressjs :-
+1. npm install express
+2. const express = require('express')
+const app = express()
+const port = 3000
+
+app.get('/', (req, res) => {
+  res.send('Hello World!')
+})
+
+app.listen(port, () => {
+  console.log(`Example app listening on port ${port}`)
+})
+
+
+3. nodemon express.js
+
+Params:- It will make the variables like :slug localhost:3000/about
+Query:- After question mark things are query. localhost:3000/about?mode=dark
+
+Static method. It is used in middleware. and express.static means that make the public folder public available
+app.use(express.static('public'))
+
+whatever user type after / he will get onto that page with some content which he has type in url
+add.get("/:slug",(res,req)=>{
+res.send(`$req.params.slug`);
+})
+
+Now we have also got same thing for put,delete,post,get. These are also known as handlers.
+app.get('/', (req, res) => {
+  res.send('Hello World!')
+})
+instead of get use put, delete, post
+
+console.log - it will be shown in our console
+res.send:-  it will be shown in browser
+
+To shown our html document in front end
+ res.sendFile("documents/index.html",{root:__dirname})
+
+We use routes for adding anything new to our website
+1. Make a route folder 
+2. export it to the main file
+
+
+Middleware:- Middle wares is basically that we are modifying the request in between. Firstly request will go to this and it will check whether that file is present on this folder or not and if that file is present then it will get shown in frontend that is response
+app.use(express.static('public'));
+
+app.use(res,req,next)=>{
+console.log("m1");
+Go to other middle ware if present. If we don't write this then it won't go to other middle ware and it will get stuck here only
+next()
+}
+
+If res.send is your last line in middle ware then the lines which is below it won't get executed.  
+
+Middleware are of 5 types:-
+1. Application middleware which we make it with app.use
+2. Route Middle ware which is used in specific route in express js
+3. Error handling middle ware if error comes in between then what you need to do with that error
+4. Build in middleware express.static is a build in middleware
+5. Third Party middleware we can install it with npm install
+
+Ejs Templates:- To send data dynamically from the server to frontend
+EJS is a template engine.
+We use engine template to send variables to the template of html 
+To set view engine. 
+
+1. npm install ejs
+2. app.set('view engine', 'ejs');
+
+Instead of html save your file as .ejs extenion and use <%= Name %> syntax to send the dynamic content 
